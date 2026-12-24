@@ -1,0 +1,550 @@
+{
+  "$defs": {
+    "Artifacts": {
+      "properties": {
+        "step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "stl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stl"
+        }
+      },
+      "title": "Artifacts",
+      "type": "object"
+    },
+    "ChatMessage": {
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "text"
+      ],
+      "title": "ChatMessage",
+      "type": "object"
+    },
+    "Issue": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "default": "error",
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "PartSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "spec_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Spec Version",
+          "type": "string"
+        },
+        "template": {
+          "title": "Template",
+          "type": "string"
+        },
+        "units": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Units",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "title": "PartSpec",
+      "type": "object"
+    },
+    "PhotoObject": {
+      "properties": {
+        "found": {
+          "title": "Found",
+          "type": "boolean"
+        },
+        "dims_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dims Mm"
+        },
+        "angle_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Angle Deg"
+        },
+        "width_px": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Px"
+        },
+        "height_px": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Px"
+        }
+      },
+      "required": [
+        "found"
+      ],
+      "title": "PhotoObject",
+      "type": "object"
+    },
+    "PhotoReference": {
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "found": {
+          "title": "Found",
+          "type": "boolean"
+        },
+        "known_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Mm"
+        },
+        "size_px": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Px"
+        }
+      },
+      "required": [
+        "type",
+        "found"
+      ],
+      "title": "PhotoReference",
+      "type": "object"
+    },
+    "PhotoReport": {
+      "description": "Rough measurements from a single photo with a scale reference.\n\nA candidate source for the interview (perspective error ~5-10%); exact\ndimensions still come from calipers.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "width_px": {
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "height_px": {
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "reference": {
+          "$ref": "#/$defs/PhotoReference"
+        },
+        "mm_per_px": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mm Per Px"
+        },
+        "object": {
+          "$ref": "#/$defs/PhotoObject"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file",
+        "width_px",
+        "height_px",
+        "reference",
+        "object"
+      ],
+      "title": "PhotoReport",
+      "type": "object"
+    },
+    "ScanReport": {
+      "description": "Summary of an iPhone LiDAR / photogrammetry scan (triangle mesh).\n\nA scan is a measurement source, never the output geometry: the engine\nstill builds a parametric B-rep part from a template.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "vertices": {
+          "title": "Vertices",
+          "type": "integer"
+        },
+        "faces": {
+          "title": "Faces",
+          "type": "integer"
+        },
+        "watertight": {
+          "title": "Watertight",
+          "type": "boolean"
+        },
+        "unit_assumed": {
+          "enum": [
+            "mm",
+            "cm",
+            "m"
+          ],
+          "title": "Unit Assumed",
+          "type": "string"
+        },
+        "scale_applied": {
+          "title": "Scale Applied",
+          "type": "number"
+        },
+        "dims_sorted_mm": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Dims Sorted Mm",
+          "type": "array"
+        },
+        "bbox_mm": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Bbox Mm",
+          "type": "object"
+        },
+        "volume_cm3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume Cm3"
+        },
+        "area_cm2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area Cm2"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file",
+        "format",
+        "vertices",
+        "faces",
+        "watertight",
+        "unit_assumed",
+        "scale_applied",
+        "dims_sorted_mm",
+        "bbox_mm"
+      ],
+      "title": "ScanReport",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "revcad": {
+      "default": "1.0",
+      "title": "Revcad",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "status": {
+      "default": "asking",
+      "enum": [
+        "asking",
+        "model_ready",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/ChatMessage"
+      },
+      "title": "Messages",
+      "type": "array"
+    },
+    "question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Question"
+    },
+    "template": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "missing": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScanReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "photo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PhotoReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "artifacts": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Artifacts"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "volume_cm3": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Volume Cm3"
+    },
+    "mass_g": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mass G"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    }
+  },
+  "required": [
+    "session_id"
+  ],
+  "title": "RevCAD State v1.0",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

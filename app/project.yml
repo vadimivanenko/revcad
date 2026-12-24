@@ -1,0 +1,49 @@
+name: RevCAD
+options:
+  bundleIdPrefix: com.vadim
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+targets:
+  RevCAD:
+    type: application
+    platform: macOS
+    sources:
+      - path: RevCAD
+    settings:
+      base:
+        PRODUCT_NAME: RevCAD
+        PRODUCT_BUNDLE_IDENTIFIER: com.vadim.RevCAD
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: RevCAD
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.graphics-design
+        INFOPLIST_KEY_LSMinimumSystemVersion: "15.0"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "RevCAD"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  RevCAD:
+    build:
+      targets:
+        RevCAD: all
+    run:
+      config: Debug
+    archive:
+      config: Release

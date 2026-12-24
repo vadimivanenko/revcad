@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "PartSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "spec_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Spec Version",
+          "type": "string"
+        },
+        "template": {
+          "title": "Template",
+          "type": "string"
+        },
+        "units": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Units",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "title": "PartSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "revcad": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Revcad",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "ask",
+        "build",
+        "revise"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "template": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "action",
+    "message"
+  ],
+  "title": "RevCAD LLMResponse v1.0",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

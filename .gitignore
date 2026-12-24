@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Runtime / sessions / artifacts
+runtime/
+*.step
+*.stl
+
+# Xcode
+app/build/
+app/RevCAD.xcodeproj/xcuserdata/
+app/RevCAD.xcodeproj/project.xcworkspace/xcuserdata/
+**/DerivedData/
+*.xcuserstate
+
+# macOS
+.DS_Store
+
+# Release artifacts
+dist/
+app/build-release/
+*.dmg
+*.zip
