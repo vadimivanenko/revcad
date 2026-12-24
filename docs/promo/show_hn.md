@@ -1,6 +1,6 @@
 # Show HN
 
-**Title:** Show HN: RevCAD – AI CAD for 3D printing on macOS: chat, scan, photo, drawing → STEP/STL
+**Title:** Show HN: RevCAD – AI CAD for 3D printing on macOS (chat → STEP/STL)
 
 **URL:** https://github.com/vadimivanenko/revcad
 
