@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevCAD — AI CAD for 3D printing on macOS</title>
+<meta name="description" content="Chat, scan, photo or drawing → parametric B-rep → STEP + STL. Open-source macOS app for 3D printing.">
+<meta property="og:title" content="RevCAD — AI CAD for 3D printing on macOS">
+<meta property="og:description" content="Describe a part (or bring a scan, photo, drawing) → STEP + STL. Open source, MIT.">
+<meta property="og:image" content="https://vadimivanenko.github.io/revcad/social-preview.png">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#111a2e; --panel2:#16223a; --line:#22314f;
+    --text:#e8eef8; --muted:#9fb0c8; --accent:#7cc4ff; --gold:#ffd479;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+         background:rgba(11,16,32,.78);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:.02em;color:#fff}
+  nav a{margin-left:18px;color:var(--muted);font-size:14px}
+  nav a:hover{color:#fff}
+  .hero{padding:64px 0 36px;
+        background:radial-gradient(900px 420px at 85% -10%,rgba(40,110,180,.35),transparent 70%)}
+  .hero h1{font-size:44px;line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px}
+  .btn.primary{background:var(--accent);color:#06203a}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--panel)}
+  .btn:hover{text-decoration:none;filter:brightness(1.06)}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .media{margin:34px 0 8px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+         background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .media img{display:block;width:100%;height:auto}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .step{position:relative;padding-left:52px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+               width:34px;height:34px;border-radius:50%;background:var(--accent);color:#06203a;
+               font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step h3{margin:4px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+  pre{background:#0d1526;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;
+      font-size:13.5px;line-height:1.55}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{padding:10px 14px;color:var(--muted);font-size:13.5px}
+  .donate{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+  .donate img{width:170px;height:170px;border-radius:16px;background:#fff;padding:10px}
+  .donate .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+                word-break:break-all;background:var(--panel2);border:1px solid var(--line);
+                border-radius:10px;padding:8px 10px;display:inline-block}
+  footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  @media (max-width:720px){.hero h1{font-size:32px}.shots{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">RevCAD</span>
+    <nav>
+      <a href="#what">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#templates">Templates</a>
+      <a href="#shots">Screenshots</a>
+      <a href="#donate">Donate</a>
+      <a href="https://github.com/vadimivanenko/revcad">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <h1>Describe a part.<br>Get a printable STEP/STL.</h1>
+    <p class="lead">
+      RevCAD is an open-source AI CAD for 3D printing on macOS. Describe a part in plain language — or bring an
+      iPhone LiDAR scan, a photo with a coin, or a technical drawing. The AI interviewer asks only what it cannot
+      look up itself, builds a parametric B-rep with OpenCASCADE and exports <b>STEP + STL</b>.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/vadimivanenko/revcad/releases/latest">Download for macOS</a>
+      <a class="btn ghost" href="https://github.com/vadimivanenko/revcad">View source on GitHub</a>
+      <a class="btn ghost" href="#donate">♥ Donate</a>
+    </div>
+    <div class="meta">macOS 15+ · Apple Silicon · MIT · ad-hoc signed (right-click → Open on first launch)</div>
+    <div class="media"><img src="demo.gif" alt="RevCAD demo: a sentence becomes a 3D keycap with STEP/STL export"></div>
+  </section>
+
+  <section id="what">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Chat → parametric B-rep</h3>
+        <p>The LLM only returns JSON (<code>action</code> + <code>PartSpec</code>); names, units, ranges and
+        geometric constraints are validated and bad answers go to a repair loop. Geometry is computed by OCCT,
+        never by the LLM.</p></div>
+      <div class="card"><h3>AI finds dimensions itself</h3>
+        <p>«M3», «VESA 100», «608 bearing», «2u keycap» — looked up in a built-in standards reference
+        (ISO 273, DIN 912/934, heat-set inserts, bearings, VESA, MX keycaps…) with the source listed in
+        Assumptions: <i>M3 → 3.4 mm (ISO 273)</i>.</p></div>
+      <div class="card"><h3>Scan · photo · drawing</h3>
+        <p>iPhone LiDAR scans (STL/OBJ/PLY/GLB) → bounding dims + volume. Photo with a coin / bank card / A4 →
+        rough dims (±5–10%). Technical drawing (PNG/PDF) read by a vision LLM.</p></div>
+      <div class="card"><h3>Bring your own AI</h3>
+        <p>Offline deterministic interviewer (no network, no keys), DeepSeek / OpenAI-compatible API, or a CLI
+        agent subscription you already have: opencode, claude, codex, gemini, copilot, cursor.</p></div>
+      <div class="card"><h3>Native macOS app</h3>
+        <p>SwiftUI chat, SceneKit 3D preview (orbit/zoom, wireframe, reset view), editable parameters,
+        printability checks, one-click STEP/STL export, environment check &amp; auto-install.</p></div>
+      <div class="card"><h3>MCP server included</h3>
+        <p><code>list_templates</code>, <code>lookup_reference</code>, <code>analyze_scan</code>,
+        <code>validate_part</code>, <code>build_part</code> — drive RevCAD from OpenCode, Claude Code or
+        Codex.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Describe or import</h3>
+        <p>Type a sentence («2u keycap under Cherry MX, 9 mm tall»), or attach a scan, a photo with a scale
+        reference, or a drawing.</p></div>
+      <div class="step"><h3>AI asks only what it can't find</h3>
+        <p>Standard sizes come from the reference library with sources; unclear spots are asked about or
+        listed as explicit assumptions.</p></div>
+      <div class="step"><h3>Preview &amp; export</h3>
+        <p>Inspect the 3D preview, tweak parameters in the inspector if needed, press <b>Export STEP</b> or
+        <b>Export STL</b> — ready for your slicer (Klipper / Bambu / Prusa).</p></div>
+    </div>
+  </section>
+
+  <section id="templates">
+    <h2>Templates (v1)</h2>
+    <table>
+      <tr><th>id</th><th>Part</th><th>Optional (defaults)</th></tr>
+      <tr><td><code>bracket</code></td><td>L-bracket: length, width, thickness, hole diameter</td><td>holes_per_flange (1), hole_inset, hole_pitch</td></tr>
+      <tr><td><code>adapter_plate</code></td><td>4-hole plate</td><td>corner_radius (0)</td></tr>
+      <tr><td><code>bushing</code></td><td>Bushing / flanged bush</td><td>flange_diameter (0), flange_thickness (0)</td></tr>
+      <tr><td><code>spacer</code></td><td>Spacer / washer</td><td>—</td></tr>
+      <tr><td><code>box</code></td><td>Open-top box</td><td>wall_mm (2.4), corner_radius (0)</td></tr>
+      <tr><td><code>keycap</code></td><td>Cherry MX keycap: 1u 18.2×18.2×8 mm, N u width = 19.05·N − 0.85</td><td>9 params (wall, taper, corner, dish, cross-slot depth…)</td></tr>
+    </table>
+  </section>
+
+  <section id="shots">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure><img src="screenshots/main.png" alt="RevCAD: chat, 3D preview and inspector with a keycap"><figcaption>Chat → 3D-превью → параметры, допущения, объём/масса</figcaption></figure>
+      <figure><img src="screenshots/drawing.png" alt="RevCAD: a technical drawing becomes an adapter plate"><figcaption>Чертёж → adapter_plate 80×60×6, Ø4.5, 64×44</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p style="color:var(--muted)">Download <code>RevCAD-*.zip</code> and <code>revcad-engine-*.tar.gz</code> from the
+    <a href="https://github.com/vadimivanenko/revcad/releases/latest">latest release</a>, then:</p>
+<pre>mkdir -p ~/revcad &amp;&amp; tar -xzf revcad-engine-0.1.0.tar.gz -C ~/revcad
+python3 ~/revcad/engine/scripts/bootstrap.py install
+open /Applications/RevCAD.app</pre>
+    <p style="color:var(--muted)">Or from source: <code>git clone https://github.com/vadimivanenko/revcad.git &amp;&amp; cd revcad/app &amp;&amp; xcodegen generate &amp;&amp; xcodebuild …</code></p>
+  </section>
+
+  <section id="donate">
+    <h2>Support the project</h2>
+    <div class="donate">
+      <img src="donate-qr.png" alt="USDT (TON) QR code">
+      <div>
+        <p style="margin-top:0">Donations go to development and testing. Global channel only — <b>Telegram Wallet / TON</b>:</p>
+        <p>Telegram: <a href="https://t.me/wallet">@wallet</a> → Send → <b>USDT (TON)</b> → <a href="https://t.me/vadimivanenko">@vadimivanenko</a></p>
+        <div class="addr">USDT (TON): UQA9Ms005tPbz63Ire2meFuG8EAxUWseb5FfdAjz9YnZUyiC</div>
+        <p style="color:var(--muted);font-size:13.5px">Send USDT in the TON network only. TON fees are cents.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    MIT © 2026 Vadim Ivanenko · <a href="https://github.com/vadimivanenko/revcad">github.com/vadimivanenko/revcad</a>
+    · <a href="https://github.com/vadimivanenko/revcad/releases/latest">Releases</a>
+  </div>
+</footer>
+</body>
+</html>

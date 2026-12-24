@@ -2,6 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/vadimivanenko/revcad)](https://github.com/vadimivanenko/revcad/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-256%20passed-brightgreen)](engine/tests)
+[![Website](https://img.shields.io/badge/website-vadimivanenko.github.io%2Frevcad-7cc4ff)](https://vadimivanenko.github.io/revcad/)
+
 **AI reverse-engineering CAD for 3D printing on macOS.** Describe a part (or bring a scan, a photo, a technical
 drawing) — the AI interviewer asks only what it cannot find itself, looks up standard dimensions from a built-in
 reference library (or searches the web), builds a parametric B-rep model with OpenCASCADE and exports
@@ -9,6 +14,10 @@ reference library (or searches the web), builds a parametric B-rep model with Op
 
 The app is a native SwiftUI macOS client; geometry and the AI loop live in a local Python engine
 (`build123d` / OpenCASCADE).
+
+![RevCAD demo](docs/demo.gif)
+
+*Demo: «сделай 3д модель кнопки для механической клавиатуры» → Cherry MX keycap → 3D preview → STEP/STL.*
 
 ## Features
 
@@ -193,7 +202,7 @@ cd ~/revcad/engine && ../.venv/bin/python -m pytest -q      # 256 passed
 - Safety: do not use for safety-critical parts (load-bearing, gas, electrics). After a validation error old
   `part.step/part.stl` may remain in the session folder.
 - The app is ad-hoc signed (no Developer ID / notarization yet).
-- License is not set yet — add a `LICENSE` file of your choice before publishing.
+- License: MIT — see [LICENSE](LICENSE).
 
 ## Support the project (donations)
 
@@ -209,6 +218,10 @@ Global channel only — **Telegram Wallet / TON**, works from any country.
 - Bounceable form (for exchange withdrawals): `EQA9Ms005tPbz63Ire2meFuG8EAxUWseb5FfdAjz9YnZU7ob`
 
 Send **USDT in the TON network only** (another network may lose the funds). TON fees are cents.
+
+## License
+
+MIT © 2026 [Vadim Ivanenko](https://github.com/vadimivanenko). See [LICENSE](LICENSE).
 
 ## Stack & licenses
 

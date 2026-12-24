@@ -2,6 +2,11 @@
 
 [English](README.md) | **Русский**
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/vadimivanenko/revcad)](https://github.com/vadimivanenko/revcad/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-256%20passed-brightgreen)](engine/tests)
+[![Website](https://img.shields.io/badge/website-vadimivanenko.github.io%2Frevcad-7cc4ff)](https://vadimivanenko.github.io/revcad/)
+
 **AI-реверс-инжиниринг CAD для 3D-печати на macOS.** Опишите деталь (или приложите скан, фото, чертёж) —
 ИИ-интервьюер спросит только то, что не может найти сам: подберёт стандартные размеры из встроенного
 справочника (или найдёт в интернете), построит параметрическую B-rep-модель на OpenCASCADE и экспортирует
@@ -9,6 +14,10 @@
 
 Приложение — нативный SwiftUI-клиент для macOS; геометрия и ИИ-цикл — в локальном Python-движке
 (`build123d` / OpenCASCADE).
+
+![RevCAD демо](docs/demo.gif)
+
+*Демо: «сделай 3д модель кнопки для механической клавиатуры» → кейкап Cherry MX → 3D-предпросмотр → STEP/STL.*
 
 ## Что умеет (v1)
 
@@ -197,7 +206,7 @@ cd ~/revcad/engine && ../.venv/bin/python -m pytest -q      # 256 passed
 - Безопасность: не использовать для ответственных узлов (нагрузка, газ, электричество). После ошибки
   валидации старые `part.step/part.stl` в каталоге сессии могут остаться.
 - Приложение подписано ad-hoc (Developer ID/нотаризации пока нет).
-- Лицензия не задана — добавьте `LICENSE` на свой выбор перед публикацией.
+- Лицензия: MIT — см. [LICENSE](LICENSE).
 
 ## Поддержать проект (донаты)
 
@@ -213,6 +222,10 @@ cd ~/revcad/engine && ../.venv/bin/python -m pytest -q      # 256 passed
 - Bounceable-вариант (для вывода с бирж): `EQA9Ms005tPbz63Ire2meFuG8EAxUWseb5FfdAjz9YnZU7ob`
 
 Отправляйте **USDT только в сети TON** (в другой сети средства могут потеряться). Комиссии в сети TON — центы.
+
+## Лицензия
+
+MIT © 2026 [Vadim Ivanenko](https://github.com/vadimivanenko). См. [LICENSE](LICENSE).
 
 ## Стек и лицензии
 
