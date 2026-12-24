@@ -1837,6 +1837,9 @@ private struct DrawingReportCard: View {
 
             if !report.notes.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
+                    Text("Примечания")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
                     ForEach(Array(report.notes.enumerated()), id: \.offset) { _, note in
                         HStack(alignment: .top, spacing: 5) {
                             Text("•")
